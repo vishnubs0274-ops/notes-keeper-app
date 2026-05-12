@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>My Notes - NoteFlash</title>
+
+    <!-- Bootstrap 5.3 -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome 6.4 -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Space Grotesk Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Quill.js rich text editor -->
+    <link
+      href="https://cdn.quilljs.com/1.3.6/quill.snow.css"
+      rel="stylesheet"
+    />
+
+    <!-- Our CSS -->
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <!-- Fixed top navbar -->
+    <nav class="notes-navbar">
+      <!-- Brand logo left side -->
+      <div class="nav-brand">
+        <i class="fas fa-bolt"></i>
+        <span>NoteFlash</span>
+      </div>
+
+      <!-- Search bar center -->
+      <div class="nav-search">
+        <i class="fas fa-search"></i>
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search your notes..."
+        />
+      </div>
+
+      <!-- Right side controls -->
+      <div class="nav-controls">
+        <!-- Dark mode toggle -->
+        <button class="btn-icon" id="darkModeToggle" title="Toggle dark mode">
+          <i class="fas fa-moon"></i>
+        </button>
+        <!-- Logged in username -->
+        <span class="nav-username">
+          <i class="fas fa-user-circle"></i>
+          {{ session.name}}
+        </span>
+        <!-- Logout -->
+        <a href="/logout" class="btn-logout">
+          <i class="fas fa-sign-out-alt"></i>
+          Logout
+        </a>
+      </div>
+    </nav>
+
+    <!-- Main page container -->
+    <main class="notes-container">
+      <!-- Add new note card -->
+      <div class="add-note-card" id="addNoteCard">
+        <!-- Collapsed state - just a placeholder text -->
+        <div class="note-placeholder" id="notePlaceholder">
+          <i class="fas fa-plus"></i>
+          <span>Take a note...</span>
+        </div>
+
+        <!-- Expanded state - full editor (hidden by default) -->
+        <div class="note-editor" id="noteEditor" style="display: none">
+          <!-- Title input -->
+          <input
+            type="text"
+            id="noteTitle"
+            placeholder="Title"
+            class="note-title-input"
+          />
+
+          <!-- Quill rich text editor attaches here -->
+          <div id="quill-editor"></div>
+
+          <!-- Bottom toolbar -->
+          <div class="editor-toolbar">
+            <!-- Color picker circles -->
+            <div class="color-picker">
+              <div
+                class="color-dot"
+                style="background: #ffffff"
+                data-color="white"
+                title="White"
+              ></div>
+              <div
+                class="color-dot"
+                style="background: #fef3c7"
+                data-color="yellow"
+                title="Yellow"
+              ></div>
+              <div
+                class="color-dot"
+                style="background: #dcfce7"
+                data-color="green"
+                title="Green"
+              ></div>
+              <div
+                class="color-dot"
+                style="background: #dbeafe"
+                data-color="blue"
+                title="Blue"
+              ></div>
+              <div
+                class="color-dot"
+                style="background: #fce7f3"
+                data-color="pink"
+                title="Pink"
+              ></div>
+              <div
+                class="color-dot"
+                style="background: #ede9fe"
+                data-color="purple"
+                title="Purple"
+              ></div>
+            </div>
+
+            <!-- Right side buttons -->
+            <div class="editor-actions">
+              <!-- Pin toggle button -->
+              <button class="btn-icon" id="pinToggle" title="Pin note">
+                <i class="fas fa-thumbtack"></i>
+              </button>
+
+              <!-- Hidden inputs carry color and pin value to Flask -->
+              <input type="hidden" id="selectedColor" value="white" />
+              <input type="hidden" id="isPinned" value="0" />
+
+              <!-- Save button -->
+              <button class="btn-save" id="saveNote">
+                <i class="fas fa-check"></i>
+                Save Note
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notes grid section -->
+      <div class="notes-section" id="notesSection">
+        <!-- Pinned notes -->
+        {% set pinned_notes = notes | selectattr('pinned', 'equalto', 1) | list
+        %} {% if pinned_notes %}
+        <div class="section-label">
+          <i class="fas fa-thumbtack"></i>
+          Pinned
+        </div>
+        <div class="notes-grid" id="pinnedGrid">
+          {% for note in pinned_notes %}
+          <div class="note-card {{ note.color }}" data-id="{{ note.id }}">
+            <!-- Pin indicator icon -->
+            <div class="note-pin-icon">
+              <i class="fas fa-thumbtack"></i>
+            </div>
+
+            <!-- Note title - only shows if title exists -->
+            {% if note.title %}
+            <h3 class="note-card-title">{{ note.title }}</h3>
+            {% endif %}
+
+            <!-- Content preview - striptags removes Quill HTML tags -->
+            <p class="note-card-content">
+              {{ note.content | striptags | truncate(150) }}
+            </p>
+
+            <!-- Timestamp -->
+            <span class="note-timestamp">
+              {{ note.updated_at.strftime('%b %d, %Y') }}
+            </span>
+
+            <!-- Edit, Pin, Delete buttons -->
+            <div class="note-actions">
+              <button
+                class="btn-note-action btn-edit"
+                data-id="{{ note.id }}"
+                data-title="{{ note.title }}"
+                data-content="{{ note.content }}"
+                data-color="{{ note.color }}"
+                title="Edit note"
+              >
+                <i class="fas fa-pen"></i>
+              </button>
+              <button
+                class="btn-note-action btn-pin"
+                data-id="{{ note.id }}"
+                title="Unpin note"
+              >
+                <i class="fas fa-thumbtack"></i>
+              </button>
+              <button
+                class="btn-note-action btn-delete"
+                data-id="{{ note.id }}"
+                title="Delete note"
+              >
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Other notes -->
+        {% set other_notes = notes | selectattr('pinned', 'equalto', 0) | list
+        %} {% if other_notes %}
+        <div class="section-label">
+          <i class="fas fa-sticky-note"></i>
+          Others
+        </div>
+        <div class="notes-grid" id="otherGrid">
+          {% for note in other_notes %}
+          <div class="note-card {{ note.color }}" data-id="{{ note.id }}">
+            {% if note.title %}
+            <h3 class="note-card-title">{{ note.title }}</h3>
+            {% endif %}
+
+            <p class="note-card-content">
+              {{ note.content | striptags | truncate(150) }}
+            </p>
+
+            <span class="note-timestamp">
+              {{ note.updated_at.strftime('%b %d, %Y') }}
+            </span>
+
+            <div class="note-actions">
+              <button
+                class="btn-note-action btn-edit"
+                data-id="{{ note.id }}"
+                data-title="{{ note.title }}"
+                data-content="{{ note.content }}"
+                data-color="{{ note.color }}"
+                title="Edit note"
+              >
+                <i class="fas fa-pen"></i>
+              </button>
+              <button
+                class="btn-note-action btn-pin"
+                data-id="{{ note.id }}"
+                title="Pin note"
+              >
+                <i class="fas fa-thumbtack"></i>
+              </button>
+              <button
+                class="btn-note-action btn-delete"
+                data-id="{{ note.id }}"
+                title="Delete note"
+              >
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        {% endif %}
+
+        <!-- Empty state - shows when user has zero notes -->
+        {% if not notes %}
+        <div class="empty-state">
+          <i class="fas fa-bolt"></i>
+          <h3>No notes yet</h3>
+          <p>Click above to capture your first thought</p>
+        </div>
+        {% endif %}
+      </div>
+    </main>
+
+    <!-- Edit Note Modal -->
+    <div class="modal fade" id="editModal" tabindex="-1">
+      <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+          <!-- Modal Header -->
+          <div class="modal-header">
+            <h5 class="modal-title">Edit note</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+
+          <!-- Modal Body -->
+          <div class="modal-body">
+            <!-- Title input -->
+            <input
+              type="text"
+              id="editTitle"
+              placeholder="Title"
+              class="note-title-input mb-3"
+            />
+
+            <!-- Quill editor for editing -->
+            <div id="quill-editor-edit"></div>
+
+            <!-- Color picker -->
+            <div class="editor-toolbar mt-3">
+              <div class="color-picker">
+                <div
+                  class="color-dot"
+                  style="background: #ffffff"
+                  data-color="white"
+                  title="White"
+                ></div>
+                <div
+                  class="color-dot"
+                  style="background: #fef3c7"
+                  data-color="yellow"
+                  title="Yellow"
+                ></div>
+                <div
+                  class="color-dot"
+                  style="background: #dcfce7"
+                  data-color="green"
+                  title="Green"
+                ></div>
+                <div
+                  class="color-dot"
+                  style="background: #dbeafe"
+                  data-color="blue"
+                  title="Blue"
+                ></div>
+                <div
+                  class="color-dot"
+                  style="background: #fce7f3"
+                  data-color="pink"
+                  title="Pink"
+                ></div>
+                <div
+                  class="color-dot"
+                  style="background: #ede9fe"
+                  data-color="purple"
+                  title="Purple"
+                ></div>
+              </div>
+              <div class="editor-actions">
+                <button class="btn-icon" id="editPinToggle" title="Pin note">
+                  <i class="fas fa-thumbtack"></i>
+                </button>
+                <input type="hidden" id="editSelectedColor" value="white" />
+                <input type="hidden" id="editIsPinned" value="0" />
+                <input type="hidden" id="editNoteId" value="" />
+              </div>
+            </div>
+          </div>
+
+          <!-- Modal Footer -->
+          <div class="modal-footer">
+            <button type="button" class="btn-auth" id="saveEditNote">
+              <i class="fas fa-check"></i>
+              Save Changes
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Quill.js -->
+    <script src="https://cdn.quilljs.com/1.3.6/quill.min.js"></script>
+
+    <!-- Our JavaScript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  </body>
+</html>

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Notes Keeper</title>
+
+    <!-- Bootstrap 5.3 -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome 6.4 -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- Space Grotesk Font -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- My CSS -->
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <!-- Main wrapper -->
+    <div class="auth-wrapper">
+      <!-- Left Panel -->
+      <div class="auth-left">
+        <!-- Logo and tagline -->
+        <div class="auth-brand">
+          <div class="brand-icon">
+            <i class="fas fa-bolt"></i>
+          </div>
+          <h1 class="brand-name">NoteFlash</h1>
+          <p class="brand-tagline">Capture thoughts at the speed of light</p>
+        </div>
+
+        <!-- Decorative floating notes -->
+        <div class="floating-notes">
+          <div class="float-card card-1">
+            <p>Meeting at 3pm ⚡</p>
+          </div>
+          <div class="float-card card-2">
+            <p>Buy groceries 🛒</p>
+          </div>
+          <div class="float-card card-3">
+            <p>Fix login bug 🐛</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Panel -->
+      <div class="auth-right">
+        <!-- Form Card -->
+        <div class="auth-card">
+          <div class="auth-heading">
+            <h2>Welcome back</h2>
+            <p>Sign in to your account</p>
+          </div>
+
+          <!-- Flash Messages -->
+          {% with messages = get_flashed_messages(with_categories=true) %} {% if
+          messages %} {% for category, message in messages %}
+          <div
+            class="alert alert-{{ category }} alert-dismissible fade show"
+            role="alert"
+          >
+            {{ message }}
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="alert"
+            ></button>
+          </div>
+          {% endfor %} {% endif %} {% endwith %}
+
+          <!-- Login Form -->
+          <form method="POST" action="/login">
+            <!-- Email -->
+            <div class="form-group">
+              <label>Email address</label>
+              <div class="input-wrapper">
+                <i class="fas fa-envelope"></i>
+                <input
+                  type="email"
+                  name="email"
+                  class="form-control"
+                  placeholder="you@example.com"
+                  required
+                />
+              </div>
+            </div>
+
+            <!-- Password -->
+            <div class="form-group">
+              <label>Password</label>
+              <div class="input-wrapper">
+                <i class="fas fa-lock"></i>
+                <input
+                  type="password"
+                  name="password"
+                  id="password"
+                  class="form-control"
+                  placeholder="Enter password"
+                  required
+                />
+                <i class="fas fa-eye toggle-password" id="togglePassword"></i>
+              </div>
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="btn-auth">
+              Sign In <i class="fas fa-arrow-right"></i>
+            </button>
+          </form>
+          <!-- Register Link -->
+          <p class="auth-switch">
+            Don't have an account? <a href="/register">Create one</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Our JavaScript -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+  </body>
+</html>

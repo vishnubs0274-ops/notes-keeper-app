@@ -1,0 +1,1085 @@
+/* ============================================
+   CSS VARIABLES - Light theme (default)
+   ============================================ */
+
+:root {
+    /* Background colors */
+    --bg-primary: #ffffff;
+    --bg-secondary: #f8fafc;
+    --bg-card: #ffffff;
+
+    /* Text colors */
+    --text-primary: #0f172a;
+    --text-secondary: #64748b;
+    --text-muted: #94a3b8;
+
+    /* Brand colors */
+    --brand-primary: #6366f1;
+    --brand-secondary: #8b5cf6;
+    --brand-gradient: linear-gradient(135deg, #6366f1, #8b5cf6);
+
+    /* Border and shadow */
+    --border-color: #e2e8f0;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.10);
+    --shadow-lg: 0 8px 32px rgba(0, 0 ,0, 0.12);
+
+    /* Auth left panel */
+    --auth-left-bg: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+
+    /* Note card colors */
+    --note-white: #ffffff;
+    --note-yellow: #fef3c7;
+    --note-green: #dcfce7;
+    --note-blue: #dbeafe;
+    --note-pink: #fce7f3;
+    --note-purple: #ede9fe;
+
+    /* Font */
+    --font: 'Space Grotesk', sans-serif;
+
+    /* Transitions */
+    --transition: all 0.2s ease;
+}
+
+/* ============================================
+    DARK THEME - applied when body has .dark class
+    ============================================ */
+body.dark {
+    --bg-primary: #0f172a;
+    --bg-secondary: #1e293b;
+    --bg-card: #1e293b;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --border-color: #334155;
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.4);
+    --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.5);
+    --note-white: #1e293b;
+    --note-yellow: #2d2a1e;
+    --note-green: #1a2e1e;
+    --note-blue: #1a2333;
+    --note-pink: #2d1a24;
+    --note-purple: #221a2d;
+}
+
+/* ============================================
+   GLOBAL RESET
+   ============================================ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font);
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    transition: var(--transition);
+}
+
+a {
+    text-decoration: none;
+    color: var(--brand-primary);
+}
+
+button {
+    cursor: pointer;
+    border: none;
+    outline: none;
+    background: none;
+}
+
+/* ============================================
+   AUTH PAGES - Login and Register
+   ============================================ */
+
+/* Full screen split layout */
+.auth-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Left panel - gradient background */
+.auth-left {
+    flex: 1;
+    background: var(--auth-left-bg);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Right panel - holds the glass card */
+.auth-right {
+    flex: 1;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: var(--bg-secondary);
+}
+
+/* Glass card */
+.auth-card {
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 24px;
+    padding: 2.5rem;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: var(--shadow-lg);
+}
+
+/* Dark mode glass card */
+body.dark .auth-card {
+    background: rgba(30, 41, 59, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* Heading inside card */
+.auth-heading {
+    margin-bottom: 1.8rem;
+}
+
+.auth-heading h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.3rem;
+}
+
+.auth-heading p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+/* Form inputs */
+.form-group {
+    margin-bottom: 1.2rem;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 0.4rem;
+}
+
+/* Input wrapper holds icon + input + eye toggle */
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* Left icon inside input */
+.input-wrapper > i:first-child {
+    position: absolute;
+    left: 14px;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    pointer-events: none;
+}
+
+/* The actual input field */
+.input-wrapper .form-control {
+    padding: 0.7rem 2.8rem;
+    border: 1.5px solid var(--border-color);
+    border-radius: 12px;
+    font-family: var(--font);
+    font-size: 0.95rem;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    transition: var(--transition);
+    width: 100%;
+}
+
+.input-wrapper .form-control:focus {
+    outline: none;
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+/* Eye toggle icon on right side */
+.toggle-password {
+    position: absolute;
+    right: 14px;
+    color: var(--text-muted);
+    cursor: pointer;
+    font-size: 0.875rem;
+    transition: var(--transition);
+}
+
+.toggle-password:hover {
+    color: var(--brand-primary);
+}
+
+/* Submit button */
+.btn-auth {
+    width: 100%;
+    padding: 0.8rem;
+    background: var(--brand-gradient);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-family: var(--font);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+    margin-top: 0.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+}
+
+.btn-auth:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-md);
+}
+
+/* Switch link at bottom of card */
+.auth-switch {
+    text-align: center;
+    margin-top: 1.5rem;
+    margin-bottom: 0;
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+}
+
+.auth-switch a {
+    color: var(--brand-primary);
+    font-weight: 600;
+}
+
+.auth-switch a:hover {
+    text-decoration: underline;
+}
+
+/* ============================================
+   AUTH LEFT PANEL
+   ============================================ */
+
+/* Brand logo and name */
+.auth-brand {
+    text-align: center;
+    margin-bottom: 3rem;
+    z-index: 1;
+}
+
+.brand-icon {
+    width: 64px;
+    height: 64px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 1.8rem;
+    color: white;
+}
+
+.brand-name {
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: white;
+    margin-bottom: 0.5rem;
+}
+
+.brand-tagline {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 1rem;
+}
+
+/* Floating decorative note cards */
+.floating-notes {
+    position: relative;
+    width: 100%;
+    height: 220px;
+    z-index: 1;
+}
+
+.float-card {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 16px;
+    padding: 1rem 1.4rem;
+    color: white;
+    font-size: 0.9rem;
+    font-weight: 500;
+    box-shadow: var(--shadow-md);
+}
+
+/* Position each card differently */
+.card-1 {
+    top: 0;
+    left: 10%;
+    animation: float 3s ease-in-out infinite;
+}
+
+.card-2 {
+    top: 60px;
+    right: 5%;
+    animation: float 3s ease-in-out infinite 0.8s;
+}
+
+.card-3 {
+    bottom: 0;
+    left: 20%;
+    animation: float 3s ease-in-out infinite 1.5s;
+}
+
+/* The float animation */
+@keyframes float {
+    0%  { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+    100% { transform: translateY(0px); }
+}
+
+/* Decorative blurred circles in background */
+.auth-left::before {
+    content: '';
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 50%;
+    top: -100px;
+    right: -100px;
+}
+
+.auth-left::after {
+    content: '';
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 50%;
+    bottom: -60px;
+    left: -60px;
+}
+
+/* ============================================
+   RESPONSIVE - hide left panel on mobile
+   ============================================ */
+@media (max-width: 768px) {
+    .auth-left {
+        display: none;
+    }
+
+    .auth-right {
+        flex: 1;
+    }
+
+    .auth-card {
+        padding: 2rem 1.5rem;
+    }
+}
+
+/* ============================================
+   NAVBAR
+   ============================================ */
+
+   .notes-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 64px;
+    background: var(--bg-card);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 1.5rem;
+    z-index: 99;
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+}
+
+/* Brand left side */
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--brand-primary);
+    text-decoration: none;
+}
+
+.nav-brand i {
+    font-size: 1.3rem;
+}
+
+/* Search bar center */
+.nav-search {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--bg-secondary);
+    border: 1.5px solid var(--border-color);
+    border-radius: 12px;
+    padding: 0.5rem 1rem;
+    width: 35%;
+    transition: var(--transition);
+}
+
+.nav-search:focus-within {
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+}
+
+.nav-search i {
+    color: var(--text-muted);
+    font-size: 0.875rem;
+}
+
+.nav-search input {
+    border: none;
+    outline: none;
+    background: none;
+    font-family: var(--font);
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    width: 100%;
+}
+
+.nav-search input::placeholder {
+    color: var(--text-muted);
+}
+
+/* Right side controls */
+.nav-controls {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+/* Icon only buttons - dark mode toggle */
+.btn-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-secondary);
+    background: var(--bg-secondary);
+    border: 1.5px solid var(--border-color);
+    transition: var(--transition);
+    font-size: 0.95rem;
+}
+
+.btn-icon:hover {
+    color: var(--brand-primary);
+    border-color: var(--brand-primary);
+    background: rgba(99, 102, 241, 0.08);
+}
+
+/* Username display */
+.nav-username {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+}
+
+/* Logout button */
+.btn-logout {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.45rem 1rem;
+    border-radius: 10px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    border: 1.5px solid var(--border-color);
+    transition: var(--transition);
+}
+
+.btn-logout:hover {
+    color: #ef4444;
+    border-color: #ef4444;
+    background: rgba(239, 68, 68, 0.08);
+}
+
+/* Responsive navbar */
+@media (max-width: 768px) {
+    .nav-search {
+        width: 45%;
+    }
+
+    .nav-username {
+        display: none;
+    }
+}
+
+/* ============================================
+   NOTES CONTAINER
+   ============================================ */
+
+/* Push content below fixed navbar */
+.notes-container {
+    margin-top: 64px;
+    padding: 2rem 1.5rem;
+    max-width: 1200px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* ============================================
+   ADD NOTE CARD
+   ============================================ */
+
+.add-note-card {
+    background: var(--bg-card);
+    border: 1.5px solid var(--border-color);
+    border-radius: 16px;
+    padding: 1rem 1.4rem;
+    max-width: 600px;
+    margin: 0 auto 2.5rem;
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.add-note-card:hover {
+    box-shadow: var(--shadow-md);
+    border-color: var(--brand-primary);
+}
+
+/* Collapsed placeholder text */
+.note-placeholder {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+.note-placeholder i {
+    font-size: 0.875rem;
+}
+
+/* Title input inside expanded editor */
+.note-title-input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: none;
+    font-family: var(--font);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.8rem;
+}
+
+.note-title-input::placeholder {
+    color: var(--text-muted);
+}
+
+/* Bottom toolbar of editor */
+.editor-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 1rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid var(--border-color);
+}
+
+/* Color picker circles row */
+.color-picker {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.color-dot {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.color-dot:hover {
+    transform: scale(1.2);
+    border-color: var(--brand-primary);
+}
+
+/* Active selected color dot */
+.color-dot.active {
+    border-color: var(--brand-primary);
+    transform: scale(1.2);
+}
+
+/* Right side editor buttons */
+.editor-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+/* Save button */
+.btn-save {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.5rem 1.2rem;
+    background: var(--brand-gradient);
+    color: white;
+    border-radius: 10px;
+    font-family: var(--font);
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: var(--transition);
+}
+
+.btn-save:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+    box-shadow: var(--shadow-sm);
+}
+
+/* ============================================
+   QUILL EDITOR OVERRIDES
+   ============================================ */
+
+/* Remove default Quill border */
+.ql-container.ql-snow {
+    border: none !important;
+    font-family: var(--font) !important;
+    font-size: 0.95rem !important;
+}
+
+/* Remove default Quill toolbar border */
+.ql-toolbar.ql-snow {
+    border: none !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    padding: 0.4rem 0 !important;
+}
+
+/* Quill editor text color */
+.ql-editor {
+    color: var(--text-primary) !important;
+    min-height: 120px !important;
+    padding: 0.8rem 0 !important;
+}
+
+.ql-editor.ql-blank::before {
+    color: var(--text-muted) !important;
+    font-style: normal !important;
+}
+
+/* ============================================
+   NOTES SECTION
+   ============================================ */
+
+.notes-section {
+    margin-top: 1rem;
+}
+
+/* Section labels - "Pinned" and "Others" */
+.section-label {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 0.8rem;
+    margin-top: 1.5rem;
+}
+
+/* ============================================
+   MASONRY GRID
+   ============================================ */
+
+.notes-grid {
+    columns: 4 250px;
+    column-gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+/* Prevents note cards from breaking across columns */
+.note-card {
+    break-inside: avoid;
+    margin-bottom: 1rem;
+    border-radius: 16px;
+    padding: 1.2rem;
+    border: 1.5px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+    transition: var(--transition);
+    position: relative;
+    cursor: pointer;
+    display: inline-block;
+    width: 100%;
+}
+
+.note-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+/* Note color themes */
+.note-card.white  { background: var(--note-white); }
+.note-card.yellow { background: var(--note-yellow); }
+.note-card.green  { background: var(--note-green); }
+.note-card.blue   { background: var(--note-blue); }
+.note-card.pink   { background: var(--note-pink); }
+.note-card.purple { background: var(--note-purple); }
+
+/* Pin icon on pinned cards */
+.note-pin-icon {
+    position: absolute;
+    top: 0.8rem;
+    right: 0.8rem;
+    color: var(--brand-primary);
+    font-size: 0.8rem;
+    transform: rotate(45deg);
+}
+
+/* Note title */
+.note-card-title {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+    padding-right: 1.5rem;
+}
+
+/* Note content preview */
+.note-card-content {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin-bottom: 0.8rem;
+    word-break: break-word;
+}
+
+/* Timestamp */
+.note-timestamp {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+/* Action buttons - hidden by default, show on hover */
+.note-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    opacity: 0;
+    transition: var(--transition);
+    margin-top: 0.5rem;
+}
+
+.note-card:hover .note-actions {
+    opacity: 1;
+}
+
+/* Individual action buttons */
+.btn-note-action {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    background: rgba(0,0,0,0.04);
+    transition: var(--transition);
+}
+
+.btn-note-action:hover {
+    color: var(--brand-primary);
+    background: rgba(99, 102, 241, 0.1);
+}
+
+.btn-delete:hover {
+    color: #ef4444 !important;
+    background: rgba(239, 68, 68, 0.1) !important;
+}
+
+/* ============================================
+   EMPTY STATE
+   ============================================ */
+
+.empty-state {
+    text-align: center;
+    padding: 5rem 2rem;
+    color: var(--text-muted);
+}
+
+.empty-state i {
+    font-size: 3rem;
+    color: var(--brand-primary);
+    opacity: 0.3;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.empty-state h3 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 0.5rem;
+}
+
+.empty-state p {
+    font-size: 0.9rem;
+}
+
+/* ============================================
+   RESPONSIVE GRID
+   ============================================ */
+@media (max-width: 1024px) {
+    .notes-grid {
+        columns: 3 220px;
+    }
+}
+
+@media (max-width: 768px) {
+    .notes-grid {
+        columns: 2 180px;
+    }
+
+    .notes-container {
+        padding: 1.5rem 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .notes-grid {
+        columns: 1;
+    }
+}
+
+/* ============================================
+   CUSTOM SCROLLBAR
+   ============================================ */
+
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--brand-primary);
+}
+
+/* ============================================
+   TEXT SELECTION COLOR
+   ============================================ */
+
+::selection {
+    background: rgba(99, 102, 241, 0.2);
+    color: var(--text-primary);
+}
+
+/* ============================================
+   FLASH MESSAGES
+   ============================================ */
+
+.alert {
+    border-radius: 12px;
+    font-size: 0.875rem;
+    margin-bottom: 1rem;
+    border: none;
+    padding: 0.8rem 1rem;
+}
+
+.alert-danger {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+}
+
+.alert-success {
+    background: rgba(34, 197, 94, 0.1);
+    color: #22c55e;
+}
+
+/* ============================================
+   NOTES CONTAINER TOP MARGIN FIX
+   ============================================ */
+
+   .notes-container {
+    margin-top: 84px;
+}
+
+/* ============================================
+   DARK MODE TWEAKS
+   ============================================ */
+
+/* Quill editor dark mode */
+body.dark .ql-toolbar.ql-snow {
+    border-bottom-color: var(--border-color) !important;
+}
+
+body.dark .ql-toolbar .ql-stroke {
+    stroke: var(--text-secondary);
+}
+
+body.dark .ql-toolbar .ql-fill {
+    fill: var(--text-secondary);
+}
+
+body.dark .ql-toolbar .ql-picker-label {
+    color: var(--text-secondary);
+}
+
+/* Add note card dark mode */
+body.dark .add-note-card {
+    background: var(--bg-card);
+    border-color: var(--border-color);
+}
+
+/* Note cards dark mode border */
+body.dark .note-card {
+    border-color: var(--border-color);
+}
+
+/* Nav search dark mode */
+body.dark .nav-search {
+    background: var(--bg-secondary);
+}
+
+/* Input fields dark mode */
+body.dark .form-control {
+    background: var(--bg-secondary);
+    border-color: var(--border-color);
+    color: var(--text-primary);
+}
+
+body.dark .form-control::placeholder {
+    color: var(--text-muted);
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+
+/* Fade in up - for note cards appearing */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Apply to note cards */
+.note-card {
+    animation: fadeInUp 0.3s ease forwards;
+}
+
+/* Fade in - for auth card */
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.97); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+.auth-card {
+    animation: fadeIn 0.4s ease forwards;
+}
+
+/* Pulse animation for empty state icon */
+@keyframes pulse {
+    0%   { opacity: 0.3; }
+    50%  { opacity: 0.6; }
+    100% { opacity: 0.3; }
+}
+
+.empty-state i {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* ============================================
+   EDIT MODAL
+   ============================================ */
+
+.modal-content {
+    background: var(--bg-card);
+    border: 1.5px solid var(--border-color);
+    border-radius: 20px;
+    box-shadow: var(--shadow-lg);
+}
+
+.modal-header {
+    border-bottom: 1px solid var(--border-color);
+    padding: 1.2rem 1.5rem;
+}
+
+.modal-title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.modal-body {
+    padding: 1.5rem;
+}
+
+.modal-footer {
+    border-top: 1px solid var(--border-color);
+    padding: 1rem 1.5rem;
+}
+
+/* Fix btn-close color in dark mode */
+body.dark .btn-close {
+    filter: invert(1);
+}
+
+/* Edit modal save button */
+#saveEditNote {
+    width: auto;
+    padding: 0.5rem 1.5rem;
+}
+
+/* Fix modal z-index */
+.modal-backdrop {
+    z-index: 1040 !important;
+}
+
+.modal {
+    z-index: 1050 !important;
+}
+
+.modal-dialog {
+    pointer-events: all !important;
+}
